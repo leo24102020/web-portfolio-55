@@ -1,0 +1,39 @@
+<!doctype html><html data-key="work-06-5" lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Узел • Студия цифровой скульптуры</title><style>
+:focus-visible{outline:3px solid #238bea!important;outline-offset:3px}button,a{touch-action:manipulation;transition:filter .16s,translate .16s}button:enabled:hover,a:hover{filter:brightness(.88)}button:active{scale:.98}button:disabled{opacity:.55;cursor:default}
+.photo{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}.photo:hover{transform:scale(1.05)}
+dialog.viewer{border:0;background:#151617;color:white;max-width:95vw;padding:12px}dialog.viewer::backdrop{background:#000a}dialog.viewer img{display:block;max-height:73vh;max-width:85vw}dialog.viewer button,.tool{font:16px Arial;cursor:pointer;padding:12px 18px;min-height:44px;background:#23252a;color:white;border:1px solid #777;border-radius:6px;margin:3px}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style><style></style><style>
+*{box-sizing:border-box}body{margin:0;font:1.35vw Arial,sans-serif;min-height:100svh;display:flex;flex-direction:column}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:1em}header,footer{padding:0 5vw;height:11vh;min-height:65px}header b{font-size:2.4em;letter-spacing:-.07em}button,a{color:inherit;font:inherit;cursor:pointer;background:none;border:0;text-decoration:none;padding:0}button:hover,a:hover{opacity:.76}h1,p{margin:0}h1{line-height:.96;letter-spacing:-.065em}p{line-height:1.45}svg{display:block;width:100%;height:100%}main{flex:1}small{font-size:.8em;letter-spacing:.1em;text-transform:uppercase}button{transition:.2s}
+
+body{background:#e5e0ff;color:#201744}header{border-bottom:1px solid}main{display:grid;grid-template-columns:37% 63%;align-items:center;padding:0 5vw}h1{font-size:7vw;margin:3vw 0}article p{max-width:21em}article button{margin-top:3vw;background:#261955;color:white;padding:1em 2em;border-radius:4em}aside{height:74vh;background:radial-gradient(#9d89ff 1px, transparent 1px) center/22px 22px}footer{background:#251852;color:white;height:14vh}footer button{padding:.8em 1.6em;border-radius:3em;border:1px solid #857db0}footer .on{background:#dcff48;color:#251852}nav{display:flex;gap:.7em}
+@media(max-width:760px){main{display:flex;flex-direction:column-reverse;justify-content:center;align-items:start;padding-bottom:24px}aside{height:43vh;width:100%}h1{font-size:14vw}footer button{padding:.7em}nav{flex-wrap:wrap}}
+@media(max-width:760px){body{font-size:16px}header b{font-size:1.8em}header span{display:none}header,footer{height:auto;padding:20px 5vw}footer{flex-wrap:wrap;font-size:14px}}
+header b{letter-spacing:.04em}h1{font-family:Segoe UI;font-weight:300}header a{border-bottom:1px solid} :focus-visible{outline:3px solid currentColor;outline-offset:3px}button:active{opacity:.82}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}</style><header><b>Узел</b><span>Студия цифровой скульптуры</span></header>
+<main><article><small id="series"></small><h1 id="name"></h1><p id="desc"></p><button id="wire">Показать каркас　＋</button></article><aside><svg viewBox="-320 -320 640 640" id="model"></svg></aside></main><footer><small>Коллекция / 2026</small><nav><button id="a">01　Петля</button><button id="b">02　Орбита</button><button id="c">03　Волна</button></nav></footer><script>
+const el=id=>document.getElementById(id)
+
+let current=0,wire=false
+function render(i){
+current=i
+let [name,desc,light,color,dark]=[
+['Петля','Непрерывная лента из хромированных дисков. Эскиз подвесной инсталляции для фойе.','#ffccff','#8024ff','#17054a'],
+['Орбита','Пять витков вокруг пустого центра. Объект для витрины музыкального магазина.','#fff498','#ff5811','#6b0645'],
+['Волна','Рельеф из голубого стекла. Исследование ритма для серии настенных панно.','#cefffa','#008cea','#131466']][i]
+el('series').textContent='Объект № 0'+(i+1)+'　 •　 3D-графика'
+el('name').textContent=name;el('desc').textContent=desc
+el('wire').textContent=wire?'Вернуть материал　−':'Показать каркас　＋'
+;['a','b','c'].forEach((id,j)=>{el(id).classList.toggle('on',i===j);el(id).onclick=()=>render(j)})
+let parts=[]
+const {sin,cos,PI}=Math
+for(let n=0;n<480;n+=wire?5:1){
+let t=n*PI/240,r=177+45*cos(5*t)
+let [x,y,z]=i===0?[78*(sin(t)+2*sin(2*t)),78*(cos(t)-2*cos(2*t))+26,-sin(3*t)]:i===1?[r*cos(t),r*sin(t),sin(5*t)]:[204*cos(t),121*sin(t)+81*sin(4*t),cos(4*t)]
+parts.push({z,s:`<circle cx="${x}" cy="${y}" r="${68+12*z}" fill="${wire?'none':'url(#metal)'}" stroke="${dark}" stroke-width="${wire?1.4:.45}"/>`})
+}
+el('model').innerHTML=`<radialGradient id="metal" cx=".28" cy=".2" r=".88"><stop stop-color="white"/><stop offset=".18" stop-color="${light}"/><stop offset=".43" stop-color="${color}"/><stop offset=".74" stop-color="${dark}"/><stop offset=".91" stop-color="${color}"/><stop offset="1" stop-color="white"/></radialGradient>`+parts.sort((a,b)=>a.z-b.z).map(p=>p.s).join('')
+}
+el('wire').onclick=()=>{wire=!wire;render(current)};render(0)
+</script>
+
+<style>.scene{display:block;width:100%;max-width:100%;height:auto;object-fit:cover;transition:filter .45s,scale .6s}.scene:hover{filter:contrast(1.05)}@keyframes breathe{to{scale:1.025}}button:enabled:active{translate:0 2px}summary{cursor:pointer}#model{transition:filter .4s}#model:hover{filter:drop-shadow(0 13px 10px #3a217133)}footer button:hover{translate:0 -3px}@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}</style><script src="actions.js"></script></body></html>

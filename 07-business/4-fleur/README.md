@@ -1,0 +1,7 @@
+# Сайт-визитка цветочной мастерской «Флёр»
+
+7. Сайт-визитка
+
+[Открыть сайт](https://leo24102020.github.io/web-portfolio-55/07-business/4-fleur/) · [Видео](media/video.mp4) · [Мобильный экран](media/mobile.jpg)
+
+![Первый экран](media/cover.jpg)

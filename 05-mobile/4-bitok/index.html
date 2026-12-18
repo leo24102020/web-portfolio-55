@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html data-key="work-05-4" lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Биток — Ритм-машина</title><style>
+:focus-visible{outline:3px solid #238bea!important;outline-offset:3px}button,a{touch-action:manipulation;transition:filter .16s,translate .16s}button:enabled:hover,a:hover{filter:brightness(.88)}button:active{scale:.98}button:disabled{opacity:.55;cursor:default}
+.photo{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}.photo:hover{transform:scale(1.05)}
+dialog.viewer{border:0;background:#151617;color:white;max-width:95vw;padding:12px}dialog.viewer::backdrop{background:#000a}dialog.viewer img{display:block;max-height:73vh;max-width:85vw}dialog.viewer button,.tool{font:16px Arial;cursor:pointer;padding:12px 18px;min-height:44px;background:#23252a;color:white;border:1px solid #777;border-radius:6px;margin:3px}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style><style></style>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 5%;max-width:1450px;background:#191620;color:#faf3ff;font:17px Arial;--a:#ceff39;--on:#151515;--line:color-mix(in srgb,currentColor 24%,transparent)}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:94px;border-bottom:1px solid var(--line)}strong{font-size:30px;letter-spacing:-1.6px}strong:before{content:"";display:inline-block;width:21px;height:21px;background:var(--a);margin-right:9px;transform:rotate(15deg);border-radius:50% 0}
+small,footer,em{font: bold 12px Arial;letter-spacing:1.6px;text-transform:uppercase}
+em{display:inline-block;padding:8px 13px;background:var(--a);color:var(--on);border-radius:20px}
+main{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center;margin:34px 0}
+figure{margin:0;position:relative;background:#ac82ff;border-radius:30px;display:grid;place-items:center;height:560px}
+svg{width:100%;height:100%;position:absolute;inset:0}
+h1{font-size:clamp(48px,6.1vw,83px);letter-spacing:-.065em;line-height:.96;margin:19px 0}
+p{line-height:1.42;margin:16px 0 25px;opacity:.82}
+button{color:inherit;background:transparent;border:1px solid var(--line);font:bold 16px Arial;cursor:pointer;padding:13px 15px;border-radius:14px;min-height:46px}
+button:hover{border-color:currentColor}button:active{transform:translateY(1px)}
+nav{display:flex;gap:8px;margin:12px 0}nav button{flex:1}
+.active,.go{background:var(--a);color:var(--on);border-color:transparent}
+.go{width:100%;font-size:19px;padding:18px;margin-top:12px}
+output{display:block;font-weight:bold;font-size:21px;margin:20px 0 4px}
+footer{padding:21px 0;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+#old{background:white;color:#243651;font:16px/1.6 Georgia;padding:4%;margin:36px auto;min-height:530px;border:1px solid #ccc}
+#old h2{background:#385886;color:white;padding:14px}table{width:100%;border-collapse:collapse}td{border:1px solid #aaa;padding:9px}
+@media(max-width:800px){body{max-width:580px}header{height:69px}header small{display:none}strong{font-size:25px}main{display:flex;flex-direction:column;gap:20px;margin:18px 0}figure,section{width:100%}figure{height:min(71vw,320px);border-radius:21px}h1{font-size:clamp(38px,11vw,55px);margin:11px 0}p{font-size:16px;margin:9px 0 15px}button{padding:10px 8px;font-size:15px}footer,small,em{font-size:10px;letter-spacing:1px}output{margin-top:14px;font-size:18px}footer{padding:15px 0}nav{gap:5px}}
+#matrix{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:17px 0}#matrix button{padding:0;min-height:0;aspect-ratio:1;border:0;border-radius:7px;background:#393444}#matrix .hit{background:var(--pad)}#matrix .now{outline:2px solid white}output{font-size:16px;margin:0}input{width:45%;accent-color:var(--a)}#disc{transform-origin:center}.play #disc{animation:spin 4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}h1{font-weight:1000}figure{background-image:radial-gradient(#382260 1px,transparent 1px);background-size:15px 15px}@media(max-width:800px){figure{height:min(64vw,290px)}#matrix{gap:4px}}
+h1{font-style:italic}nav button{border-radius:2px}output{font-variant-numeric:tabular-nums} :focus-visible{outline:3px solid currentColor;outline-offset:3px}button:active{opacity:.82}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}</style>
+<header><strong>Биток</strong><small>Ритм-машина</small><em></em></header>
+<main><figure><svg viewBox="0 0 500 500"><defs><linearGradient id="glow" x2="1" y2="1"><stop stop-color="#ff7cc0"/><stop offset="1" stop-color="#ff4c29"/></linearGradient></defs><g id="disc"><circle cx="250" cy="250" r="224" fill="#191620"/><circle cx="250" cy="250" r="110" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="114" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="118" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="122" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="126" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="130" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="134" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="138" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="142" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="146" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="150" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="154" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="158" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="162" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="166" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="170" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="174" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="178" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="182" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="186" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="190" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="194" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="198" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="202" fill="none" stroke="#483d61" stroke-width="1.5"/><circle cx="250" cy="250" r="206" fill="none" stroke="#483d61" stroke-width="1.5"/><path fill="#fff" opacity=".16" d="M250 250L87 110Q125 67 178 49ZM250 250l163 140q-38 43-91 61Z"/><circle cx="250" cy="250" r="101" fill="url(#glow)"/><circle cx="250" cy="250" r="14" fill="#191620"/><path d="M190 282q60 67 120 0" fill="none" stroke="#191620" stroke-width="9"/><circle cx="217" cy="211" r="12"/><circle cx="283" cy="211" r="12"/></g><g stroke="#191620" stroke-width="8"><path d="M445 68L424 214 360 328" stroke-width="19"/><path d="M445 68L424 214 360 328" stroke="#fff"/><circle cx="445" cy="68" r="32" fill="#fff"/><rect x="332" y="289" width="46" height="90" rx="8" fill="#ceff39" transform="rotate(32 355 334)"/></g></svg></figure><section><em>Студия 01</em><h1>Собери бит</h1><p>Нажимай на клетки, чтобы менять рисунок ударных. Один такт, восемь шагов.</p><nav><button class="active">Диско</button><button>Брейк</button><button>Хаус</button></nav><div id="matrix"></div><div class="row"><label for="tempo">Темп</label><input id="tempo" type="range" min="70" max="170" value="116"><output>116 уд/мин</output></div><button class="go">▶ Включить звук</button></section></main>
+
+<footer><span>Биток © 2026</span><span>Ритм-машина</span></footer>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+function tabs(sel,fn){all(sel+' button').forEach((b,i)=>b.onclick=()=>{all(sel+' button').forEach(c=>c.classList.toggle('active',c===b));fn(i)})}
+
+let patterns=['101010100010001011111111','100101000010001001110101','101010100010001001010101'],ctx,timer,step=0
+function preset(i){
+$('figure').style.backgroundColor=['#ac82ff','#ff7969','#57dfe1'][i]
+$('#matrix').innerHTML=''
+Array.from(patterns[i],(x,j)=>{let b=document.createElement('button'),r=Math.floor(j/8)
+b.style.setProperty('--pad',['#ceff39','#ff749d','#ac82ff'][r]);b.title=['Бочка','Малый барабан','Хай-хэт'][r]+' · '+(j%8+1)
+b.classList.toggle('hit',x==='1');b.onclick=()=>b.classList.toggle('hit');$('#matrix').append(b)})}
+tabs('nav',preset);preset(0)
+$('#tempo').oninput=e=>$('output').textContent=e.target.value+' уд/мин'
+function tick(){
+all('#matrix button').forEach((b,j)=>{
+let now=j%8===step;b.classList.toggle('now',now)
+if(!now||!b.classList.contains('hit'))return
+let r=Math.floor(j/8),o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime
+o.type=['sine','triangle','square'][r];o.frequency.setValueAtTime([150,340,7400][r],t);o.frequency.exponentialRampToValueAtTime([48,140,4800][r],t+.08)
+g.gain.setValueAtTime([.4,.15,.025][r],t);g.gain.exponentialRampToValueAtTime(.0001,t+[.28,.14,.05][r]);o.connect(g).connect(ctx.destination);o.start();o.stop(t+.3)})
+step=(step+1)%8;timer=setTimeout(tick,30000/$('#tempo').value)}
+$('.go').onclick=e=>{if(timer){clearTimeout(timer);timer=null;step=0;all('.now').forEach(b=>b.classList.remove('now'))}else{ctx??=new AudioContext();ctx.resume();tick()}
+$('figure').classList.toggle('play',!!timer);e.target.textContent=timer?'■ Остановить':'▶ Включить звук'}
+</script>
+
+<style>.scene{display:block;width:100%;max-width:100%;height:auto;object-fit:cover;transition:filter .45s,scale .6s}.scene:hover{filter:contrast(1.05)}@keyframes breathe{to{scale:1.025}}button:enabled:active{translate:0 2px}summary{cursor:pointer}figure{overflow:hidden}figure img.scene{height:100%;position:absolute;inset:0}#bar div{transition:width .65s}figure{border-radius:3px}#matrix button{box-shadow:inset 0 -4px #0003;border-radius:5px}#matrix button:hover{box-shadow:0 0 16px #f0d7ff70}@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}</style><script src="actions.js"></script></body></html>

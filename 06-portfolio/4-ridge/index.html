@@ -1,0 +1,45 @@
+<!doctype html><html data-key="work-06-4" lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ридж • Художник по окружению</title><style>
+:focus-visible{outline:3px solid #238bea!important;outline-offset:3px}button,a{touch-action:manipulation;transition:filter .16s,translate .16s}button:enabled:hover,a:hover{filter:brightness(.88)}button:active{scale:.98}button:disabled{opacity:.55;cursor:default}
+.photo{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}.photo:hover{transform:scale(1.05)}
+dialog.viewer{border:0;background:#151617;color:white;max-width:95vw;padding:12px}dialog.viewer::backdrop{background:#000a}dialog.viewer img{display:block;max-height:73vh;max-width:85vw}dialog.viewer button,.tool{font:16px Arial;cursor:pointer;padding:12px 18px;min-height:44px;background:#23252a;color:white;border:1px solid #777;border-radius:6px;margin:3px}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style><style></style><style>
+*{box-sizing:border-box}body{margin:0;font:1.35vw Arial,sans-serif;min-height:100svh;display:flex;flex-direction:column}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:1em}header,footer{padding:0 5vw;height:11vh;min-height:65px}header b{font-size:2.4em;letter-spacing:-.07em}button,a{color:inherit;font:inherit;cursor:pointer;background:none;border:0;text-decoration:none;padding:0}button:hover,a:hover{opacity:.76}h1,p{margin:0}h1{line-height:.96;letter-spacing:-.065em}p{line-height:1.45}svg{display:block;width:100%;height:100%}main{flex:1}small{font-size:.8em;letter-spacing:.1em;text-transform:uppercase}button{transition:.2s}
+
+body{color:#fff;background:#101427}header{position:absolute;width:100%;z-index:1}main{position:relative;display:flex;align-items:end;padding:5vw;background:#39244a}svg{position:absolute;inset:0}section{position:relative;width:100%}h1{font:italic 8vw/1 Georgia;letter-spacing:-.06em;margin:.15em 0}.row button{border:1px solid;border-radius:50%;width:4.7vw;height:4.7vw;font-size:2em}nav{display:flex;gap:.7em}footer{height:15vh}footer button{padding:.8em 0;flex:1;text-align:left;border-top:2px solid #47495b;color:#aaaabe}footer button.on{border-color:#ff956f;color:white}
+@media(max-width:760px){.row{display:block}.row button{width:55px;height:55px}nav{margin-top:20px}h1{font-size:13vw}footer button{flex:auto}main{min-height:78svh}}
+@media(max-width:760px){body{font-size:16px}header b{font-size:1.8em}header span{display:none}header,footer{height:auto;padding:20px 5vw}footer{flex-wrap:wrap;font-size:14px}}
+header b{font-family:Georgia;font-weight:400}header a{text-underline-offset:6px;text-decoration:underline} :focus-visible{outline:3px solid currentColor;outline-offset:3px}button:active{opacity:.82}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}</style><header><b>Ридж</b><span>Художник по окружению</span></header>
+<main><svg id="art" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice"></svg><section><small id="num"></small><div class="row"><h1 id="name"></h1><nav><button id="prev" aria-label="Назад">←</button><button id="next" aria-label="Далее">→</button></nav></div><p id="desc"></p></section></main>
+<footer><button id="a">01　Медный хребет</button><button id="b">02　Полярная ночь</button><button id="c">03　Тихая бухта</button></footer><script>
+const el=id=>document.getElementById(id)
+
+let index=0
+function show(i){
+index=i
+const [name,desc,sky,haze,sun,rock,mid,x]=[
+['Медный хребет','Эскиз для приключенческой игры · Горный перевал','#552058','#ff9351','#ffec98','#963456','#532254',955],
+['Полярная ночь','Фон для короткометражного фильма · Заполярье','#0e1459','#29f6cc','#d0fffc','#297db2','#193680',590],
+['Тихая бухта','Иллюстрация для обложки альбома · Острова','#553eb9','#ff9ad5','#fff5dc','#a059af','#4d3a88',790]][i]
+el('name').textContent=name;el('desc').textContent=desc;el('num').textContent='Избранные миры　 /　 0'+(i+1)+' из 03'
+;['a','b','c'].forEach((k,j)=>{el(k).classList.toggle('on',i===j);el(k).onclick=()=>show(j)})
+let seed=873+i,r=()=> (seed=seed*16807%2147483647)/2147483647
+let s=`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${sky}"/><stop offset=".58" stop-color="${haze}"/></linearGradient><filter id="grain"><feTurbulence baseFrequency=".6"/></filter></defs><rect width="1440" height="820" fill="url(#sky)"/><circle cx="${x}" cy="295" r="152" fill="${sun}"/>`
+for(let j=0;j<110;j++)s+=`<circle cx="${r()*1440}" cy="${r()*300}" r="${r()*1.8}" fill="white" opacity=".66"/>`
+for(let j=0;j<16;j++)s+=`<ellipse cx="${r()*1440}" cy="${170+r()*220}" rx="${40+r()*200}" ry="${r()*6}" fill="${haze}" opacity=".55"/>`
+for(let j=0;j<4;j++){
+let points='',trees='',y=0
+for(let u=0;u<=1440;u+=6){
+y=325+93*j+Math.sin(u*.009+i+j*4)*54+Math.cos(u*.023+j)*14+Math.min(1,Math.abs(u-x)/480)*-119+r()*11
+points+=u+','+y+' '
+if(j>=2){let h=r()**3*(j===3?115:42);trees+=`M${u-9} ${y+15}l9 -${h+20} 9 ${h+20}Z`}
+}
+s+=`<g fill="${[rock,mid,'#21203e','#0f1326'][j]}"><polygon points="0,820 ${points}1440,820"/><path d="${trees}"/></g>`
+}
+for(let j=0;j<7;j++)s+=`<path transform="translate(${x-220+r()*210} ${195+r()*96}) scale(${.4+r()})" d="M-19 -6Q-5 -6 0 0Q5 -10 18 -11Q6 -6 0 5Z" fill="#14142e"/>`
+el('art').innerHTML=s+'<rect width="100%" height="100%" filter="url(#grain)" opacity=".09"/>'
+}
+el('prev').onclick=()=>show((index+2)%3);el('next').onclick=()=>show((index+1)%3);show(0)
+</script>
+
+<style>.scene{display:block;width:100%;max-width:100%;height:auto;object-fit:cover;transition:filter .45s,scale .6s}.scene:hover{filter:contrast(1.05)}@keyframes breathe{to{scale:1.025}}button:enabled:active{translate:0 2px}summary{cursor:pointer}#art{transition:scale 1.1s;transform-origin:center}main{overflow:hidden}main:hover #art{scale:1.027}nav button:hover{background:#ffffff30}@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}</style><script src="actions.js"></script></body></html>

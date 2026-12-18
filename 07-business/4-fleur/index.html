@@ -1,0 +1,37 @@
+<!doctype html><html data-key="work-07-4" lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Флёр • Цветочная мастерская　✳　Казань</title><style>
+:focus-visible{outline:3px solid #238bea!important;outline-offset:3px}button,a{touch-action:manipulation;transition:filter .16s,translate .16s}button:enabled:hover,a:hover{filter:brightness(.88)}button:active{scale:.98}button:disabled{opacity:.55;cursor:default}
+.photo{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}.photo:hover{transform:scale(1.05)}
+dialog.viewer{border:0;background:#151617;color:white;max-width:95vw;padding:12px}dialog.viewer::backdrop{background:#000a}dialog.viewer img{display:block;max-height:73vh;max-width:85vw}dialog.viewer button,.tool{font:16px Arial;cursor:pointer;padding:12px 18px;min-height:44px;background:#23252a;color:white;border:1px solid #777;border-radius:6px;margin:3px}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style><style></style><style>
+*{box-sizing:border-box}body{margin:0;font:1.35vw Arial,sans-serif;min-height:100svh;display:flex;flex-direction:column}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:1em}header,footer{padding:0 5vw;height:11vh;min-height:65px}header b{font-size:2.4em;letter-spacing:-.07em}button,a{color:inherit;font:inherit;cursor:pointer;background:none;border:0;text-decoration:none;padding:0}button:hover,a:hover{opacity:.76}h1,p{margin:0}h1{line-height:.96;letter-spacing:-.065em}p{line-height:1.45}svg{display:block;width:100%;height:100%}main{flex:1}small{font-size:.8em;letter-spacing:.1em;text-transform:uppercase}button{transition:.2s}
+
+body{background:#fffae8;color:#4a142c}header b,h1{font-family:Georgia;font-weight:400}header a{border-bottom:1px solid}main{display:grid;grid-template-columns:52% 48%;align-items:center;margin:0 3vw;background:#ffbacc;border-radius:3vw}aside{height:74vh}section{padding:3vw}h1{font-size:6.4vw;margin:.28em 0}nav{display:flex;gap:.6em;margin:2em 0}button{border:1px solid;border-radius:2em;padding:.8em 1.15em}button.on{color:white;background:#4a142c}.row{justify-content:start;font-size:1.55em}.row a{font-size:.66em;padding:1em 1.5em;background:#b70942;color:white;border-radius:3em}footer{font-size:1.18vw}
+@media(max-width:760px){main{display:block}aside{height:42vh}section{padding:6vw}h1{font-size:13vw}nav{margin:1em 0}button{padding:.7em}}
+@media(max-width:760px){body{font-size:16px}header b{font-size:1.8em}header span{display:none}header,footer{height:auto;padding:20px 5vw}footer{flex-wrap:wrap;font-size:14px}}
+@media(max-width:760px){nav,.row{flex-wrap:wrap}nav{gap:5px}nav button{padding:.75em .6em;font-size:14px}aside{max-height:92vw}}
+header b{font-style:italic}nav button{border-radius:0}nav{gap:0}main{border-radius:0} :focus-visible{outline:3px solid currentColor;outline-offset:3px}button:active{opacity:.82}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}</style><header><b>Флёр</b><span>Цветочная мастерская　✳　Казань</span></header>
+<main id="box"><aside><svg viewBox="-320 -320 640 640" id="flowers"></svg></aside><section><small>Букет недели　 /　 01</small><h1>Летний<br>поцелуй</h1><p id="desc"></p><nav><button id="s">Малый</button><button id="m">Средний</button><button id="l">Большой</button></nav><div class="row"><strong id="price"></strong><a id="order">Состав заказа ↓</a></div></section></main><footer><span>Казань</span><span>Ежедневно с 9 до 21</span><span>Самовывоз бесплатно</span></footer><script>
+const el=id=>document.getElementById(id)
+
+function show(i){
+const count=[5,9,15][i],cost=[2400,3900,5900][i]
+el('price').textContent=cost.toLocaleString('ru')+' ₽'
+el('order').dataset.info=('Летний поцелуй, '+['малый','средний','большой'][i])
+el('desc').textContent=['Розовые розы · компактный букет','Розы и гвоздики · смешанный букет','Пышные пионы · большой букет'][i]
+el('box').style.background=['#ffc5d4','#ffcb92','#eeccff'][i]
+;['s','m','l'].forEach((id,j)=>{el(id).classList.toggle('on',j===i);el(id).onclick=()=>show(j)})
+let stems='',buds=''
+for(let j=0;j<count;j++){
+let t=j*2.4,r=Math.sqrt(j)*58,x=Math.cos(t)*r*1.12,y=Math.sin(t)*r*.77-96
+stems+=`<path d="M${x} ${y} L${-x*.32} ${280-j*2}" stroke="#276648" stroke-width="9"/><path transform="translate(0 145) rotate(${j*137%130-65})" d="M0 0Q-80 -150 0 -340Q92 -205 0 0" fill="${j%2?'#00744e':'#184b36'}" stroke="#90aa52" stroke-width="2"/>`
+let flower=''
+for(let k=0;k<32;k++)flower+=`<ellipse transform="rotate(${k*137}) scale(${k<16?1:.71})" cy="-40" ry="51" rx="14" fill="${['#e41443','#ff6028','#fff3bf','#ff68a3'][j%4]}" stroke="#891132" stroke-width="1.25"/>`
+for(let k=0;k<95;k++)flower+=`<circle cx="${Math.cos(k*2.4)*Math.sqrt(k)*2.4}" cy="${Math.sin(k*2.4)*Math.sqrt(k)*2.4}" r="2.7" fill="${k<44?'#481231':'#ffb700'}"/>`
+buds='<g transform="translate('+x+' '+y+')">'+flower+'</g>'+buds
+}
+el('flowers').innerHTML=stems+buds+'<path d="M0 153 C-160 30 -166 225 0 153 C170 20 154 240 0 153 Q-46 184 -93 262 M0 153 Q50 185 108 240" stroke="#b10b39" stroke-width="20" fill="none"/><circle cy="153" r="22" fill="#ed114d"/>'
+}show(0)
+</script>
+
+<style>.scene{display:block;width:100%;max-width:100%;height:auto;object-fit:cover;transition:filter .45s,scale .6s}.scene:hover{filter:contrast(1.05)}@keyframes breathe{to{scale:1.025}}button:enabled:active{translate:0 2px}summary{cursor:pointer}#box aside{overflow:hidden}#box aside img{transition:scale 1s}#box aside:hover img{scale:1.055}#price{font-variant-numeric:tabular-nums}@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}</style><script src="actions.js"></script></body></html>

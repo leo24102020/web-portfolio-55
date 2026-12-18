@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html data-key="work-03-4" lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Щелчок — Скейтшоп</title><style>
+:focus-visible{outline:3px solid #238bea!important;outline-offset:3px}button,a{touch-action:manipulation;transition:filter .16s,translate .16s}button:enabled:hover,a:hover{filter:brightness(.88)}button:active{scale:.98}button:disabled{opacity:.55;cursor:default}
+.photo{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}.photo:hover{transform:scale(1.05)}
+dialog.viewer{border:0;background:#151617;color:white;max-width:95vw;padding:12px}dialog.viewer::backdrop{background:#000a}dialog.viewer img{display:block;max-height:73vh;max-width:85vw}dialog.viewer button,.tool{font:16px Arial;cursor:pointer;padding:12px 18px;min-height:44px;background:#23252a;color:white;border:1px solid #777;border-radius:6px;margin:3px}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style><style></style>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 5%;max-width:1450px;background:#f9f4e8;color:#211831;font:17px Arial;--a:#ff5032;--on:#211831;--line:color-mix(in srgb,currentColor 24%,transparent)}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:94px;border-bottom:1px solid var(--line)}strong{font-size:30px;letter-spacing:-1.6px}strong:before{content:"";display:inline-block;width:21px;height:21px;background:var(--a);margin-right:9px;transform:rotate(15deg);border-radius:50% 0}
+small,footer,em{font: bold 12px Arial;letter-spacing:1.6px;text-transform:uppercase}
+em{display:inline-block;padding:8px 13px;background:var(--a);color:var(--on);border-radius:20px}
+main{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center;margin:34px 0}
+figure{margin:0;position:relative;background:#c8f349;border-radius:30px;display:grid;place-items:center;height:560px}
+svg{width:100%;height:100%;position:absolute;inset:0}
+h1{font-size:clamp(48px,6.1vw,83px);letter-spacing:-.065em;line-height:.96;margin:19px 0}
+p{line-height:1.42;margin:16px 0 25px;opacity:.82}
+button{color:inherit;background:transparent;border:1px solid var(--line);font:bold 16px Arial;cursor:pointer;padding:13px 15px;border-radius:14px;min-height:46px}
+button:hover{border-color:currentColor}button:active{transform:translateY(1px)}
+nav{display:flex;gap:8px;margin:12px 0}nav button{flex:1}
+.active,.go{background:var(--a);color:var(--on);border-color:transparent}
+.go{width:100%;font-size:19px;padding:18px;margin-top:12px}
+output{display:block;font-weight:bold;font-size:21px;margin:20px 0 4px}
+footer{padding:21px 0;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+#old{background:white;color:#243651;font:16px/1.6 Georgia;padding:4%;margin:36px auto;min-height:530px;border:1px solid #ccc}
+#old h2{background:#385886;color:white;padding:14px}table{width:100%;border-collapse:collapse}td{border:1px solid #aaa;padding:9px}
+@media(max-width:800px){body{max-width:580px}header{height:69px}header small{display:none}strong{font-size:25px}main{display:flex;flex-direction:column;gap:20px;margin:18px 0}figure,section{width:100%}figure{height:min(71vw,320px);border-radius:21px}h1{font-size:clamp(38px,11vw,55px);margin:11px 0}p{font-size:16px;margin:9px 0 15px}button{padding:10px 8px;font-size:15px}footer,small,em{font-size:10px;letter-spacing:1px}output{margin-top:14px;font-size:18px}footer{padding:15px 0}nav{gap:5px}}
+figure,button,.go,em{border:2px solid; border-radius:4px}figure,.go{box-shadow:6px 6px #211831}h1{text-transform:uppercase;font:bold italic clamp(40px,4.95vw,76px)/.95 Arial;letter-spacing:-.07em}@media(max-width:800px){h1{font-size:10vw}}
+header b,h1{font-family:Impact,Arial;font-weight:400}button{border-radius:0} :focus-visible{outline:3px solid currentColor;outline-offset:3px}button:active{opacity:.82}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}</style>
+<header><strong>Щелчок</strong><small>Скейтшоп</small><button id="swap">До редизайна</button></header>
+<main><figure><svg viewBox="0 0 500 520"><defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="2" fill="#211831" opacity=".3"/></pattern><pattern id="chess" width="72" height="72" patternUnits="userSpaceOnUse"><path fill="#fff" d="M0 0h36v36H0zM36 36h36v36H36z"/></pattern><clipPath id="cut"><rect x="-88" y="-244" width="176" height="488" rx="88"/></clipPath></defs>
+<rect width="500" height="520" fill="url(#grid)"/><circle cx="250" cy="260" r="211" fill="#fff8e6"/><path d="M57 47l16 40 44 6-37 23 5 44-33-29-40 18 18-40L2 75l44 5z" fill="#211831"/>
+<g transform="translate(250 260) rotate(31)"><g id="deck"><rect x="-78" y="-239" width="176" height="488" rx="88" fill="#211831"/><g clip-path="url(#cut)"><rect x="-88" y="-244" width="176" height="488" fill="var(--a)"/>
+<g id="motif"></g><text transform="rotate(-90)" text-anchor="middle" y="21" font-size="68" letter-spacing="-5" font-weight="1000" stroke="#211831" stroke-width="9" paint-order="stroke" fill="white">ЩЕЛЧОК</text>
+<g transform="translate(0 -178)"><circle cx="-22" cy="18" r="5"/><circle cx="-22" cy="-18" r="5"/><circle cx="22" cy="18" r="5"/><circle cx="22" cy="-18" r="5"/></g><g transform="translate(0 178)"><circle cx="-22" cy="18" r="5"/><circle cx="-22" cy="-18" r="5"/><circle cx="22" cy="18" r="5"/><circle cx="22" cy="-18" r="5"/></g></g><rect x="-88" y="-244" width="176" height="488" rx="88" fill="none" stroke="#211831" stroke-width="5"/></g></g></svg></figure><section><em>Деки  /  серия 07</em><h1>Собери<br>свой скейт</h1><p>Семь слоёв канадского клёна. Выбери принт и ширину деки в дюймах.</p><small>Графика</small><nav id="print"><button class="active">Искра</button><button>Прилив</button><button>Шах</button></nav><nav id="size"><button>8.0″</button><button class="active">8.25″</button><button>8.5″</button></nav><output></output><button class="go">В корзину ↗</button></section></main>
+<article hidden id="old"><svg style="position:static;width:min(100%,360px);height:auto;display:block;margin:auto" viewBox="0 0 500 520"><defs><pattern width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="2" fill="#211831" opacity=".3"/></pattern><pattern width="72" height="72" patternUnits="userSpaceOnUse"><path fill="#fff" d="M0 0h36v36H0zM36 36h36v36H36z"/></pattern><clipPath><rect x="-88" y="-244" width="176" height="488" rx="88"/></clipPath></defs>
+<rect width="500" height="520" fill="url(#grid)"/><circle cx="250" cy="260" r="211" fill="#fff8e6"/><path d="M57 47l16 40 44 6-37 23 5 44-33-29-40 18 18-40L2 75l44 5z" fill="#211831"/>
+<g transform="translate(250 260) rotate(31)"><g><rect x="-78" y="-239" width="176" height="488" rx="88" fill="#211831"/><g clip-path="url(#cut)"><rect x="-88" y="-244" width="176" height="488" fill="var(--a)"/>
+<g></g><text transform="rotate(-90)" text-anchor="middle" y="21" font-size="68" letter-spacing="-5" font-weight="1000" stroke="#211831" stroke-width="9" paint-order="stroke" fill="white">ЩЕЛЧОК</text>
+<g transform="translate(0 -178)"><circle cx="-22" cy="18" r="5"/><circle cx="-22" cy="-18" r="5"/><circle cx="22" cy="18" r="5"/><circle cx="22" cy="-18" r="5"/></g><g transform="translate(0 178)"><circle cx="-22" cy="18" r="5"/><circle cx="-22" cy="-18" r="5"/><circle cx="22" cy="18" r="5"/><circle cx="22" cy="-18" r="5"/></g></g><rect x="-88" y="-244" width="176" height="488" rx="88" fill="none" stroke="#211831" stroke-width="5"/></g></g></svg><h2>Щелчок / Скейтшоп</h2>Каталог продукции / Скейтборды / Деки<h3>Прайс-лист на деки</h3><table><tr><td>Рисунок</td><td>8.0″</td><td>8.25″</td><td>8.5″</td></tr><tr><td>Искра</td><td>5400 ₽</td><td>5600 ₽</td><td>5800 ₽</td></tr><tr><td>Прилив</td><td>5400 ₽</td><td>5600 ₽</td><td>5800 ₽</td></tr><tr><td>Шах</td><td>5400 ₽</td><td>5600 ₽</td><td>5800 ₽</td></tr></table><p>Для заказа сообщите менеджеру название рисунка и размер.</p><hr>Справочная служба работает с 10 до 18 часов.</article>
+<footer><span>Щелчок © 2026</span><span>Скейтшоп</span></footer>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+function tabs(sel,fn){all(sel+' button').forEach((b,i)=>b.onclick=()=>{all(sel+' button').forEach(c=>c.classList.toggle('active',c===b));fn(i)})}
+$('#swap').onclick=e=>{let m=$('main');m.hidden=!m.hidden;$('#old').hidden=!m.hidden;e.target.textContent=m.hidden?'После редизайна':'До редизайна'}
+let a=0,b=1
+function draw(){
+$('body').style.setProperty('--a',['#ff5032','#54caff','#ec86ff'][a])
+$('figure').style.background=['#c8f349','#ffbdea','#ffb433'][a]
+$('#motif').innerHTML=['<path d="M-100 120L60-255 20-40 100-89-44 245-15 58Z" fill="#ffe835"/>',Array.from({length:10},(_,i)=>'<path d="M-100 '+(i*55-250)+'q50 -60 100 0t100 0" fill="none" stroke="#3232cb" stroke-width="27"/>').join(''),'<rect x="-100" y="-260" width="200" height="520" fill="url(#chess)"/>'][a]
+$('#deck').setAttribute('transform','scale('+(0.94+b*.06)+' 1)')
+$('output').textContent=all('#print button')[a].textContent+' · '+all('#size button')[b].textContent+' — '+(5400+b*200)+' ₽'
+$('.go').textContent='В корзину ↗'}
+tabs('#print',i=>{a=i;draw()});tabs('#size',i=>{b=i;draw()});draw()
+$('.go').onclick=e=>{e.target.textContent=e.target.textContent.startsWith('✓')?'В корзину ↗':'✓ В корзине · убрать'}
+</script>
+
+<style>.scene{display:block;width:100%;max-width:100%;height:auto;object-fit:cover;transition:filter .45s,scale .6s}.scene:hover{filter:contrast(1.05)}@keyframes breathe{to{scale:1.025}}button:enabled:active{translate:0 2px}summary{cursor:pointer}figure{overflow:hidden}figure .scene{position:absolute;inset:0;height:100%;object-fit:contain;background:#302c28}main figure{aspect-ratio:1;height:auto;width:100%}#print button{font-weight:bold}@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}</style><script src="actions.js"></script></body></html>

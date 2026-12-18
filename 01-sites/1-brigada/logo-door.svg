@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="128" viewBox="0 0 430 128" role="img" aria-labelledby="title">
+  <title id="title">Бригада — дверь, приоткрытая навстречу</title>
+  <g fill="none" stroke="#27372f" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A smaller, architectural frame. -->
+    <path d="M22 104V25H79V104" stroke-width="4.5"/>
+    <!-- The left edge is the hinge; the top and right edges show the door's angle and thickness. -->
+    <path d="M23 27 59 39 59 99 23 107Z" stroke-width="3.5"/>
+    <path d="M59 39 63 42 63 97 59 99" stroke-width="2.5"/>
+    <circle cx="51" cy="72" r="1.7" fill="#27372f" stroke="none"/>
+    <!-- The threshold and three restrained rays keep the light behind the open door and on the floor. -->
+    <path d="M64 103H79M64 104 85 115M70 104 104 115M78 104 121 115" stroke-width="2" opacity=".8"/>
+    <path d="M18 109H80" stroke-width="2.5"/>
+  </g>
+  <text x="139" y="91" fill="#27372f" font-family="Arial,sans-serif" font-size="63" font-weight="700" letter-spacing="-5">БРИГАДА</text>
+</svg>
