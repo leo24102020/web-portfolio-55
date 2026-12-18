@@ -40,7 +40,7 @@ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 function tabs(sel,fn){all(sel+' button').forEach((b,i)=>b.onclick=()=>{all(sel+' button').forEach(c=>c.classList.toggle('active',c===b));fn(i)})}
 $('#swap').onclick=e=>{let m=$('main');m.hidden=!m.hidden;$('#old').hidden=!m.hidden;e.target.textContent=m.hidden?'После редизайна':'До редизайна'}
 let a=0,n=1
-function draw(){
+function draw(){document.getElementById('minus').disabled=n<=1;document.getElementById('plus').disabled=n>=9;
 $('#car').setAttribute('transform','translate('+(145+a*103)+' '+(181-a*41)+')')
 $('figure').style.background=['#68ceee','#ffa07c','#957bde'][a]
 $('#alt').textContent=[1450,2180,3010][a]+' м над уровнем моря'
@@ -54,4 +54,4 @@ $('#minus').onclick=()=>{n=Math.max(1,n-1);draw()}
 $('.go').onclick=()=>{if($('.go').textContent==='Вернуться')return draw();$('output').textContent='Маршрутный лист • '+$('.active').textContent+' • '+n+' чел. • '+n*[900,1450,1900][a]+' ₽';$('.go').textContent='Вернуться'};draw()
 </script>
 
-<style>.scene{display:block;width:100%;max-width:100%;height:auto;object-fit:cover;transition:filter .45s,scale .6s}.scene:hover{filter:contrast(1.05)}@keyframes breathe{to{scale:1.025}}button:enabled:active{translate:0 2px}summary{cursor:pointer}figure{overflow:hidden}figure img.photo{height:100%!important;max-height:none!important;border-radius:0!important}figure:hover img{scale:1.04}@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}</style><script src="actions.js"></script></body></html>
+<style>.scene{display:block;width:100%;max-width:100%;height:auto;object-fit:cover;transition:filter .45s,scale .6s}.scene:hover{filter:contrast(1.05)}@keyframes breathe{to{scale:1.025}}button:enabled:active{translate:0 2px}summary{cursor:pointer}figure{overflow:hidden}figure img.photo{height:100%!important;max-height:none!important;border-radius:0!important}figure:hover img{scale:1.04}@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}</style><style>details:has(iframe) summary{padding:10px 0}details input[type=range]{min-height:38px}#old svg{max-height:40vh}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}</style><script src="actions.js"></script></body></html>

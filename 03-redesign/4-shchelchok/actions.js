@@ -14,7 +14,7 @@ if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').match
 ;(()=>{
 const compare=document.createElement('details');compare.style='padding:14px;background:#eee;color:#222;font:16px Arial';compare.innerHTML='<summary style="cursor:pointer">Сравнить компоновки</summary><input type="range" min="0" max="100" value="50" aria-label="Доля исходной версии" style="width:100%"><section style="position:relative;height:65vh;overflow:hidden"></section>';document.body.append(compare)
  compare.ontoggle=()=>{if(!compare.open||compare.querySelector('iframe'))return
- for(let x of [0,1]){let f=document.createElement('iframe');f.title=x?'Исходная структура':'Итог';f.style='position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;'+(x?'clip-path:inset(0 50% 0 0)':'');f.inert=true;f.srcdoc=document.documentElement.outerHTML.split('<script src="actions.js"')[0]+'<script>if('+x+')document.querySelector("#swap, [onclick*=true]")?.click()</script>';compare.lastChild.append(f)}
+ for(let x of [0,1]){let f=document.createElement('iframe');f.title=x?'Исходная структура':'Итог';f.style='position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;'+(x?'clip-path:inset(0 50% 0 0)':'');f.inert=true;f.srcdoc=document.documentElement.outerHTML.replace('class="old"','class=""').split('<script src="actions.js"')[0]+'<script>if('+x+')document.querySelector("#swap, [onclick*=true]")?.click()</script>';compare.lastChild.append(f)}
  compare.querySelector('input').oninput=e=>compare.lastChild.lastChild.style.clipPath='inset(0 '+(100-e.target.value)+'% 0 0)'}
 one('.go').insertAdjacentHTML('afterend','<p id="basket" aria-live="polite"></p>');one('.go').addEventListener('click',e=>one('#basket').textContent=e.target.innerText.includes('✓')?'Корзина · '+one('output').innerText:'Корзина пуста');many('nav button').forEach(b=>b.addEventListener('click',()=>one('#basket').textContent=''))
 })()
@@ -24,3 +24,6 @@ one('.go').insertAdjacentHTML('afterend','<p id="basket" aria-live="polite"></p>
 all('main nav button').forEach(b=>b.addEventListener('click',()=>flash($('main output'))))
 
 })()
+;(()=>{const $=q=>document.querySelector(q);
+const compare=[...document.querySelectorAll('details')].find(x=>x.querySelector('input[type=range]'));if(compare){let frames=compare.lastElementChild;compare.addEventListener('toggle',()=>{if(!compare.open)return;const range=compare.querySelector('input');frames.querySelectorAll('iframe').forEach((f,i)=>{f.onload=()=>{const doc=f.contentDocument;if(!doc)return;doc.body.classList.toggle('old',!!i);if(doc.querySelector('#swap')){doc.querySelector('main').hidden=!!i;doc.querySelector('#old').hidden=!i}}});range.dispatchEvent(new Event('input'))})}
+})();

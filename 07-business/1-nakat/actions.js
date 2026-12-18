@@ -20,3 +20,6 @@ one('output').insertAdjacentHTML('afterend','<button class="tool">Скопиро
 ;all('input,button,select').forEach(b=>b.addEventListener('change',()=>flash($('output,#price'))))
 
 })()
+;(()=>{const $=q=>document.querySelector(q);
+document.addEventListener('change',()=>$('.tool').textContent='Скопировать список')
+})();

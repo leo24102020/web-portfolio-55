@@ -17,3 +17,6 @@ function mark(){many('img').forEach(i=>{let n=i.src.match(/images\/(\d+)-/);if(n
 ;(()=>{const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],motion=!matchMedia('(prefers-reduced-motion: reduce)').matches,flash=el=>{if(motion&&el)el.animate([{opacity:.78,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:320})};
  document.addEventListener('click',e=>{let b=e.target.closest('button,a');if(b&&!b.disabled)flash(b)})
 })()
+;(()=>{const $=q=>document.querySelector(q);
+const notice=document.createElement('div');notice.className='cart-feedback';notice.setAttribute('role','status');document.body.append(notice);let timeout;document.addEventListener('click',e=>{if(!e.target.closest('.product-image [data-add],#detail-add')||!$('#overlay').hidden)return;notice.textContent='Добавлено в корзину · '+$('#cart-signal').textContent+' шт.';clearTimeout(timeout);timeout=setTimeout(()=>notice.textContent='',2100)})
+})();

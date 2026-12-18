@@ -18,3 +18,6 @@ one('#preview').insertAdjacentHTML('afterend','<label>Масштаб <input id="
  all('button').forEach(b=>b.addEventListener('click',()=>flash($('#preview,#art,#model,dialog[open]'))))
 
 })()
+;(()=>{const $=q=>document.querySelector(q);
+const z=$('#zoom'),grid=$('.tool');const update=()=>{$('#preview svg').style.width=z.value+'%';grid.ariaPressed=String($('#preview').classList.contains('grid'))};document.addEventListener('click',update);update()
+})();

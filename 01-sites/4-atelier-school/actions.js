@@ -17,3 +17,6 @@ if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').match
 ;(()=>{const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],motion=!matchMedia('(prefers-reduced-motion: reduce)').matches,flash=el=>{if(motion&&el)el.animate([{opacity:.78,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:320})};
  document.addEventListener('click',e=>{let b=e.target.closest('button,a');if(b&&!b.disabled)flash(b)})
 })()
+;(()=>{const $=q=>document.querySelector(q);
+const btn=$('.menu-button'),collapse=$('.sidebar-collapse');function sync(){btn.setAttribute('aria-controls','sidebar');btn.setAttribute('aria-expanded',String($('#sidebar').classList.contains('sidebar-open')));if(collapse)collapse.setAttribute('aria-label',innerWidth<=760?'Закрыть панель':'Свернуть боковую панель')}new MutationObserver(sync).observe($('#sidebar'),{attributeFilter:['class']});addEventListener('resize',sync);sync()
+})();

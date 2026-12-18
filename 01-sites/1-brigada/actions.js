@@ -24,3 +24,6 @@ one('.site-nav').onclick=()=>{one('.site-nav').classList.remove('open');one('#me
 ;(()=>{const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],motion=!matchMedia('(prefers-reduced-motion: reduce)').matches,flash=el=>{if(motion&&el)el.animate([{opacity:.78,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:320})};
  document.addEventListener('click',e=>{let b=e.target.closest('button,a');if(b&&!b.disabled)flash(b)})
 })()
+;(()=>{const $=q=>document.querySelector(q);
+const m=$('#menu'),nav=$('#site-nav');m.setAttribute('aria-controls',nav.id);function closeNav(){m.ariaExpanded='false';nav.classList.remove('open');m.textContent='Меню'}m.addEventListener('click',()=>m.textContent=nav.classList.contains('open')?'Закрыть':'Меню');document.addEventListener('click',e=>{if(!m.contains(e.target))closeNav()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeNav();m.focus()}});
+})();

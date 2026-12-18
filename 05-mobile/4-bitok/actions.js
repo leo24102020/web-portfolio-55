@@ -21,3 +21,6 @@ if(window.top===window){let button=document.createElement('button');button.class
 all('main button').forEach(el=>el.addEventListener('click',()=>flash($('main output,footer output'))))
 
 })()
+;(()=>{const $=q=>document.querySelector(q);
+const tempo=$('#tempo');function speed(){$('figure').style.setProperty('--beat',240/tempo.value+'s')}tempo.addEventListener('input',speed);speed()
+})();
